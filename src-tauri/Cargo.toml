@@ -1,6 +1,6 @@
 [package]
 name = "velo"
-version = "0.1.0"
+version = "0.1.1"
 description = "Velo - Lightweight privacy-focused desktop browser"
 authors = ["Velo"]
 edition = "2021"

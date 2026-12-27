@@ -1,6 +1,6 @@
 {
   "name": "velo-browser",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Velo - Lightweight, privacy-focused desktop web browser built with Tauri v2 and WebView2",
   "scripts": {

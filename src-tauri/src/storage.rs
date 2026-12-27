@@ -23,12 +23,18 @@ pub struct HistoryEntry {
     pub visit_count: u32,
 }
 
+fn default_language() -> String {
+    "tr".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Settings {
     pub search_engine: String,
     pub adblock_enabled: bool,
     pub custom_blocked_domains: Vec<String>,
+    #[serde(default = "default_language")]
+    pub language: String,
 }
 
 impl Default for Settings {
@@ -37,6 +43,7 @@ impl Default for Settings {
             search_engine: "duckduckgo".to_string(),
             adblock_enabled: true,
             custom_blocked_domains: Vec::new(),
+            language: default_language(),
         }
     }
 }

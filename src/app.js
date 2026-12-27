@@ -2,6 +2,8 @@
   const { invoke } = window.__TAURI__.core;
   const { listen } = window.__TAURI__.event;
   const { detectBang, resolveInput, getFeaturedBangs } = window.VeloBangs;
+  const i18n = window.VeloI18n;
+  const t = (key, vars) => i18n.t(key, vars);
 
   // ==================== STATE ====================
   let nextTabSeq = 1;
@@ -14,6 +16,7 @@
       searchEngine: "duckduckgo",
       adblockEnabled: true,
       customBlockedDomains: [],
+      language: i18n.getLang(),
     },
     adblock: {
       enabled: true,
@@ -69,6 +72,7 @@
     footShieldText: document.getElementById("foot-shield-text"),
 
     sidePanel: document.getElementById("side-panel"),
+    btnLangToggle: document.getElementById("btn-lang-toggle"),
     btnClosePanel: document.getElementById("btn-close-panel"),
     panelTabs: document.querySelectorAll(".panel-tab"),
     panelBookmarks: document.getElementById("panel-bookmarks"),
@@ -124,9 +128,40 @@
   function formatTime(ms) {
     try {
       const d = new Date(ms);
-      return d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      const locale = i18n.getLang() === "en" ? "en-US" : "tr-TR";
+      return d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
     } catch {
       return "";
+    }
+  }
+
+  function applyLanguage(lang, persistSettings = false) {
+    const activeLang = i18n.setLang(lang);
+    state.settings.language = activeLang;
+
+    if (el.btnLangToggle) {
+      el.btnLangToggle.querySelectorAll("[data-lang-opt]").forEach((span) => {
+        span.classList.toggle("active", span.dataset.langOpt === activeLang);
+      });
+    }
+
+    // Update default title on any open newtab tabs
+    for (const tab of state.tabs) {
+      if (tab.url === "velo://newtab") {
+        tab.title = t("newTab");
+      }
+    }
+
+    renderTabs();
+    syncToolbarToActiveTab();
+    renderBookmarks();
+    renderHistory();
+    renderShieldPanel();
+
+    if (persistSettings) {
+      invoke("update_settings", { settings: state.settings }).catch((err) =>
+        console.error("save language err:", err)
+      );
     }
   }
 
@@ -177,7 +212,7 @@
     const id = String(nextTabSeq++);
     const tab = {
       id,
-      title: "Yeni Sekme",
+      title: t("newTab"),
       url: "velo://newtab",
       loading: false,
       canGoBack: false,
@@ -231,7 +266,7 @@
     const resolved = resolveInput(rawInput, state.settings.searchEngine);
     if (resolved.type === "newtab") {
       tab.url = "velo://newtab";
-      tab.title = "Yeni Sekme";
+      tab.title = t("newTab");
       tab.loading = false;
       tab.canGoBack = false;
       tab.canGoForward = false;
@@ -301,7 +336,7 @@
       const btn = document.createElement("div");
       btn.className = `tab-item${tab.id === state.activeTabId ? " active" : ""}`;
       btn.role = "tab";
-      btn.title = tab.url === "velo://newtab" ? "Yeni Sekme" : `${tab.title}\n${tab.url}`;
+      btn.title = tab.url === "velo://newtab" ? t("newTab") : `${tab.title}\n${tab.url}`;
 
       const iconWrap = document.createElement("span");
       iconWrap.className = "tab-icon";
@@ -327,11 +362,11 @@
 
       const titleSpan = document.createElement("span");
       titleSpan.className = "tab-title";
-      titleSpan.textContent = tab.title || "Yeni Sekme";
+      titleSpan.textContent = tab.title || t("newTab");
 
       const closeBtn = document.createElement("button");
       closeBtn.className = "tab-close";
-      closeBtn.title = "Sekmeyi Kapat";
+      closeBtn.title = t("closeTab");
       closeBtn.innerHTML = `<svg viewBox="0 0 12 12" width="9" height="9"><path d="M2.8 2.8l6.4 6.4M9.2 2.8l-6.4 6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
       closeBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -369,7 +404,7 @@
     el.btnReload.disabled = isNewtab;
     el.iconReload.classList.toggle("hidden", tab.loading);
     el.iconStop.classList.toggle("hidden", !tab.loading);
-    el.btnReload.title = tab.loading ? "Durdur (Esc)" : "Yenile (Ctrl+R)";
+    el.btnReload.title = tab.loading ? t("stopTitle") : t("reloadTitle");
 
     const isHttps = tab.url.startsWith("https://");
     el.siteBadge.classList.toggle("secure", isHttps);
@@ -404,8 +439,8 @@
 
     el.footShieldDot.classList.toggle("off", !enabled);
     el.footShieldText.textContent = enabled
-      ? `Velo Kalkan aktif · ${state.adblock.totalBlocked} takipçi/reklam engellendi`
-      : "Velo Kalkan devre dışı";
+      ? t("shieldFootActive", { count: state.adblock.totalBlocked })
+      : t("shieldFootOff");
   }
 
   function renderQuickBangs() {
@@ -461,7 +496,7 @@
 
     el.bookmarksList.innerHTML = "";
     if (filtered.length === 0) {
-      el.bookmarksList.innerHTML = `<div class="empty-state">Henüz yer imi yok.</div>`;
+      el.bookmarksList.innerHTML = `<div class="empty-state">${t("bookmarksEmpty")}</div>`;
       return;
     }
 
@@ -473,7 +508,7 @@
           <div class="list-row-title"></div>
           <div class="list-row-sub"></div>
         </div>
-        <button class="row-del" title="Sil">✕</button>
+        <button class="row-del" title="${t("deleteTitle")}">✕</button>
       `;
       row.querySelector(".list-row-title").textContent = bm.title;
       row.querySelector(".list-row-sub").textContent = hostFromUrl(bm.url);
@@ -502,7 +537,7 @@
 
     el.historyList.innerHTML = "";
     if (filtered.length === 0) {
-      el.historyList.innerHTML = `<div class="empty-state">Geçmiş boş.</div>`;
+      el.historyList.innerHTML = `<div class="empty-state">${t("historyEmpty")}</div>`;
       return;
     }
 
@@ -514,7 +549,7 @@
           <div class="list-row-title"></div>
           <div class="list-row-sub"></div>
         </div>
-        <button class="row-del" title="Sil">✕</button>
+        <button class="row-del" title="${t("deleteTitle")}">✕</button>
       `;
       row.querySelector(".list-row-title").textContent = item.title || hostFromUrl(item.url);
       row.querySelector(".list-row-sub").textContent = `${hostFromUrl(item.url)} · ${formatTime(item.visitedAt)}`;
@@ -534,7 +569,7 @@
   function renderShieldPanel() {
     const s = state.adblock;
     el.shieldToggle.checked = s.enabled;
-    el.shieldRuleInfo.textContent = `${s.ruleCount} alan adı kuralı aktif`;
+    el.shieldRuleInfo.textContent = t("shieldRuleCount", { count: s.ruleCount });
     el.metricTabBlocked.textContent = String(s.tabBlocked);
     el.metricTotalBlocked.textContent = String(s.totalBlocked);
     el.searchEngineSelect.value = state.settings.searchEngine || "duckduckgo";
@@ -543,7 +578,7 @@
     for (const domain of s.customDomains || []) {
       const chip = document.createElement("span");
       chip.className = "domain-chip";
-      chip.innerHTML = `<span></span><button type="button" title="Kaldır">×</button>`;
+      chip.innerHTML = `<span></span><button type="button" title="${t("removeTitle")}">×</button>`;
       chip.querySelector("span").textContent = domain;
       chip.querySelector("button").addEventListener("click", async () => {
         state.adblock = await invoke("remove_custom_block_domain", { domain });
@@ -554,7 +589,7 @@
 
     el.recentBlockedList.innerHTML = "";
     if (!s.recentBlocked || s.recentBlocked.length === 0) {
-      el.recentBlockedList.innerHTML = `<div class="empty-state">Henüz engellenen istek yok.</div>`;
+      el.recentBlockedList.innerHTML = `<div class="empty-state">${t("recentBlockedEmpty")}</div>`;
     } else {
       for (const host of s.recentBlocked) {
         const row = document.createElement("div");
@@ -737,6 +772,13 @@
     });
 
     el.btnClosePanel.addEventListener("click", () => setPanelState(false));
+
+    if (el.btnLangToggle) {
+      el.btnLangToggle.addEventListener("click", () => {
+        const nextLang = i18n.getLang() === "tr" ? "en" : "tr";
+        applyLanguage(nextLang, true);
+      });
+    }
 
     el.panelTabs.forEach((btn) => {
       btn.addEventListener("click", () => setPanelState(true, btn.dataset.panel));
@@ -967,12 +1009,11 @@
 
     state.bookmarks = bookmarks || [];
     state.history = history || [];
-    state.settings = settings || state.settings;
+    state.settings = { ...state.settings, ...(settings || {}) };
     state.adblock = adblock || state.adblock;
 
-    renderBookmarks();
-    renderHistory();
-    renderShieldPanel();
+    const initialLang = state.settings.language || i18n.getLang() || "tr";
+    applyLanguage(initialLang, false);
 
     await createTab("velo://newtab", true);
   }
