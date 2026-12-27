@@ -1,0 +1,11 @@
+# Dependencies & build outputs
+node_modules/
+src-tauri/target/
+dist/
+.netlify/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
