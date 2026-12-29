@@ -1,8 +1,10 @@
-# Dependencies & build outputs
-node_modules/
-src-tauri/target/
+# Rust build & release distribution artifacts
+target/
 dist/
-.netlify/
+*.zip
+
+# Ultralight SDK extracted resources (auto-copied by build.rs)
+resources/
 
 # OS & editor files
 .DS_Store

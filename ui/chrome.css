@@ -1,0 +1,412 @@
+:root {
+  --bg-tabstrip: #17181d;
+  --bg-toolbar: #21232b;
+  --bg-tab-hover: #242630;
+  --bg-tab-active: #2a2d37;
+  --bg-omnibox: #15171d;
+  --bg-omnibox-focus: #12141a;
+  --bg-page: #181a20;
+  --border-subtle: #2e313d;
+  --border-focus: #689bff;
+  --text-primary: #eef0f6;
+  --text-secondary: #a2a8b8;
+  --text-muted: #6e7588;
+  --accent: #689bff;
+  --accent-soft: rgba(104, 155, 255, 0.16);
+  --secure: #4ade80;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#shell {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==================== TOP CHROME (88px total) ==================== */
+#chrome {
+  height: 88px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Tab Bar (38px) — Firefox soft rounded tabs */
+#tabbar {
+  height: 38px;
+  background: var(--bg-tabstrip);
+  display: flex;
+  align-items: center;
+  padding: 4px 8px 3px 8px;
+  gap: 4px;
+}
+
+#tabs-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex: 0 1 auto;
+  max-width: calc(100vw - 52px);
+}
+
+#tabs-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  height: 30px;
+  min-width: 112px;
+  max-width: 220px;
+  flex: 0 1 184px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 7px 0 11px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.tab:hover {
+  background: var(--bg-tab-hover);
+  color: var(--text-primary);
+}
+
+.tab.active {
+  background: var(--bg-tab-active);
+  color: var(--text-primary);
+  box-shadow: inset 0 2px 0 var(--accent), 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.tab.active .tab-dot {
+  background: var(--accent);
+}
+
+.tab-spin {
+  width: 12px;
+  height: 12px;
+  border: 1.6px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.tab-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-close {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.65;
+  flex-shrink: 0;
+  transition: background 0.1s ease, color 0.1s ease, opacity 0.1s ease;
+}
+
+.tab-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-primary);
+  opacity: 1;
+}
+
+.tab-add {
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+/* Navigation Toolbar (48px) — Airy Firefox simplicity */
+#toolbar {
+  height: 48px;
+  background: var(--bg-toolbar);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.icon-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+.icon-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Capsule Omnibox (border-radius: 999px) */
+.omnibox {
+  flex: 1;
+  min-width: 180px;
+  max-width: 860px;
+  margin: 0 auto;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--bg-omnibox);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.omnibox:focus-within {
+  background: var(--bg-omnibox-focus);
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(104, 155, 255, 0.22);
+}
+
+.site-lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.site-lock.secure {
+  color: var(--secure);
+}
+
+#omnibox-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  user-select: text;
+}
+
+#omnibox-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Downloads Button Active Progress Indicator */
+.dl-btn.downloading {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dl-mini-track {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 3px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+}
+
+.dl-mini-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.15s linear;
+}
+
+.dl-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--secure);
+}
+
+/* Thin Page Loading Bar (2px) */
+#load-track {
+  height: 2px;
+  width: 100%;
+  background: transparent;
+  overflow: hidden;
+}
+
+#load-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #528bff, #8dc0ff);
+  opacity: 0;
+  transition: width 0.2s ease-out, opacity 0.18s ease;
+}
+
+#load-bar.loading {
+  opacity: 1;
+}
+
+/* ==================== MINIMAL NEW TAB PAGE ==================== */
+#newtab {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg-page);
+}
+
+.newtab-center {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  margin-top: -56px;
+}
+
+.velo-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.velo-mark {
+  color: var(--accent);
+  display: inline-flex;
+}
+
+.velo-word {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.newtab-search {
+  width: 100%;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--bg-toolbar);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.newtab-search:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(104, 155, 255, 0.2), 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+.nt-ico {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+#newtab-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14.5px;
+  user-select: text;
+}
+
+#newtab-input::placeholder {
+  color: var(--text-muted);
+}

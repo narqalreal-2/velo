@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velo Popup</title>
+    <style>
+/*__POPUP_CSS__*/
+    </style>
+  </head>
+  <body>
+    <!-- DOWNLOADS POPUP VIEW -->
+    <section id="view-downloads" class="popup-shell hidden">
+      <div class="popup-head">
+        <span class="popup-title" id="dl-heading">İndirmeler</span>
+        <div class="head-actions">
+          <button type="button" id="btn-open-dir" class="text-btn">Klasörü Aç</button>
+          <button type="button" id="btn-clear-dl" class="text-btn">Temizle</button>
+          <button type="button" id="btn-close-dl" class="close-btn" aria-label="Kapat">×</button>
+        </div>
+      </div>
+
+      <form id="direct-dl-form" class="dl-url-row" autocomplete="off">
+        <input id="direct-dl-input" type="text" placeholder="Doğrudan dosya URL'si yapıştır..." spellcheck="false" />
+        <button type="submit" id="btn-start-dl" class="accent-btn">İndir</button>
+      </form>
+
+      <div id="dl-list" class="dl-list"></div>
+
+      <div class="popup-foot">
+        <span id="dl-dir-label" class="dir-path"></span>
+      </div>
+    </section>
+
+    <!-- MENU POPUP VIEW -->
+    <section id="view-menu" class="popup-shell hidden">
+      <div class="popup-head">
+        <span class="popup-title" id="menu-heading">Velo</span>
+        <button type="button" id="btn-close-menu" class="close-btn" aria-label="Kapat">×</button>
+      </div>
+
+      <div class="menu-body">
+        <button type="button" class="menu-item" id="m-newtab">
+          <span id="m-newtab-lbl">Yeni Sekme</span>
+          <kbd>Ctrl+T</kbd>
+        </button>
+        <button type="button" class="menu-item" id="m-downloads">
+          <span id="m-dl-lbl">İndirmeler</span>
+          <kbd>Ctrl+J</kbd>
+        </button>
+
+        <div class="menu-sep"></div>
+
+        <div class="menu-field">
+          <label for="m-engine" id="m-engine-lbl">Arama Motoru</label>
+          <select id="m-engine">
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="google">Google</option>
+            <option value="brave">Brave Search</option>
+            <option value="startpage">Startpage</option>
+          </select>
+        </div>
+
+        <div class="menu-field row">
+          <span id="m-lang-lbl">Dil</span>
+          <div class="lang-pills">
+            <button type="button" class="lang-pill" data-lang="tr">TR</button>
+            <button type="button" class="lang-pill" data-lang="en">EN</button>
+          </div>
+        </div>
+
+        <div class="menu-sep"></div>
+
+        <button type="button" class="menu-item danger" id="m-quit">
+          <span id="m-quit-lbl">Çıkış</span>
+        </button>
+      </div>
+    </section>
+
+    <script>
+/*__POPUP_JS__*/
+    </script>
+  </body>
+</html>
