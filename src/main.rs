@@ -933,7 +933,68 @@ fn url_encode(input: &str) -> String {
     out
 }
 
+#[cfg(windows)]
+fn show_missing_resource_error(message: &str) {
+    #[link(name = "user32")]
+    extern "system" {
+        fn MessageBoxW(
+            hwnd: *mut std::ffi::c_void,
+            lp_text: *const u16,
+            lp_caption: *const u16,
+            u_type: u32,
+        ) -> i32;
+    }
+    const MB_OK: u32 = 0x0000_0000;
+    const MB_ICONERROR: u32 = 0x0000_0010;
+
+    let mut text_wide: Vec<u16> = message.encode_utf16().collect();
+    text_wide.push(0);
+    let mut title_wide: Vec<u16> = "Velo — Eksik Dosya Hatası".encode_utf16().collect();
+    title_wide.push(0);
+
+    unsafe {
+        MessageBoxW(
+            std::ptr::null_mut(),
+            text_wide.as_ptr(),
+            title_wide.as_ptr(),
+            MB_OK | MB_ICONERROR,
+        );
+    }
+}
+
+#[cfg(not(windows))]
+fn show_missing_resource_error(message: &str) {
+    eprintln!("[Velo][ERR] {message}");
+}
+
+fn prepare_runtime_environment() -> std::path::PathBuf {
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()))
+        .unwrap_or_else(|| std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from(".")));
+
+    if let Err(err) = std::env::set_current_dir(&exe_dir) {
+        eprintln!("[Velo][WARN] Could not set working directory to {}: {err}", exe_dir.display());
+    }
+
+    let icu_path = exe_dir.join("resources").join("icudt67l.dat");
+    let cert_path = exe_dir.join("resources").join("cacert.pem");
+    if !icu_path.is_file() || !cert_path.is_file() {
+        let msg = "Velo dosyaları eksik. Lütfen arşivin tamamını bir klasöre çıkarıp çalıştırın.\n\nEksik kaynak: resources\\icudt67l.dat";
+        eprintln!("[Velo][ERR] {msg} (Aranan dizin: {})", exe_dir.display());
+        show_missing_resource_error(msg);
+        std::process::exit(1);
+    }
+
+    println!(
+        "[Velo] Runtime dir locked to: {} (resources verified)",
+        exe_dir.display()
+    );
+    exe_dir
+}
+
 fn main() {
+    let exe_dir = prepare_runtime_environment();
     println!("[Velo] Initializing Ultralight (WebKit) engine...");
 
     let lib = Library::linked();
@@ -943,13 +1004,19 @@ fn main() {
         lib.webkit_version()
     );
 
+    // Explicitly root AppCore's FileSystem at `exe_dir` ("." relative to exe) instead of the
+    // default "./assets/", and bind resource_path_prefix to "resources/" so
+    // `<exe_dir>\resources\icudt67l.dat` and `cacert.pem` are always found regardless of CWD/shortcut.
     let ul_settings = UlSettings::start()
         .developer_name("Velo")
         .app_name("Velo")
+        .filesystem_path(".")
         .build(lib.clone())
         .expect("Failed to create Ultralight AppSettings");
 
+    let _resources_dir = exe_dir.join("resources");
     let ul_config = UlConfig::start()
+        .resource_path_prefix("resources/")
         .cache_path(storage::data_dir().join("cache").to_string_lossy().as_ref())
         .build(lib.clone())
         .expect("Failed to create Ultralight Config");

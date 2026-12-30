@@ -2,6 +2,7 @@
 target/
 dist/
 *.zip
+*.exe
 
 # Ultralight SDK extracted resources (auto-copied by build.rs)
 resources/
