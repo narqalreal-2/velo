@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velo — Dikkat dağıtmayan, hız ve gizlilik odaklı tarayıcı</title>
+    <meta
+      name="description"
+      content="Velo, reklamları ve takipçileri varsayılan olarak engelleyen, Tauri v2 ve WebView2 üzerine kurulu hafif, gizlilik ve performans odaklı masaüstü web tarayıcısıdır."
+    />
+    <meta name="theme-color" content="#090a0f" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 1. NAVBAR -->
+    <header class="navbar" id="top">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Velo Ana Sayfa">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path
+                d="M4.5 6.5L12 18.5L19.5 6.5"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">Velo</span>
+        </a>
+
+        <nav class="nav-links" id="nav-menu" aria-label="Ana Menü">
+          <a href="#ozellikler" data-i18n="navFeatures">Özellikler</a>
+          <a href="#bangs" data-i18n="navBangs">!Bangs</a>
+          <a href="#sss" data-i18n="navFaq">SSS</a>
+          <a href="https://github.com/narqalreal-2/velo" target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub</a>
+          <a href="https://discord.gg/M9JgntZwrP" target="_blank" rel="noopener noreferrer" data-i18n="navDiscord">Discord</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang-btn="tr" aria-pressed="true">TR</button>
+            <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          </div>
+          <a
+            href="https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Setup-Windows-x64.exe"
+            class="btn btn-primary btn-sm"
+            download
+            data-i18n="navDownload"
+          >
+            İndir (Setup)
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Menüyü Aç/Kapat"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. HERO SECTION -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span data-i18n="heroEyebrow">Windows 10 / 11 · Rust &amp; Ultralight (WebKit) · v0.2.1</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="heroTitle">
+              Dikkat dağıtmayan, hız ve gizlilik odaklı tarayıcı
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Velo, reklamları ve takipçileri varsayılan olarak ağ düzeyinde engeller.
+              Gereksiz görsel kalabalıktan arındırılmış, hafif ve minimal arayüzüyle
+              sadece içeriğe odaklanmanızı sağlar.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Setup-Windows-x64.exe"
+                class="btn btn-primary btn-lg"
+                download
+              >
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="none" aria-hidden="true">
+                  <path
+                    d="M9 2.5v9m0 0l-3.5-3.5M9 11.5l3.5-3.5M3 14.5h12"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span data-i18n="heroDownloadSetup">İndir (Setup)</span>
+              </a>
+              <a
+                href="https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Portable-Windows-x64.zip"
+                class="btn btn-ghost btn-lg"
+                download
+                data-i18n="heroDownloadPortable"
+              >
+                Portable (.zip)
+              </a>
+            </div>
+
+            <p class="hero-meta">
+              <span data-i18n="heroMetaPre">Ücretsiz ve açık kaynak · Windows 64-bit (15.99 MB Setup · 21.42 MB Portable · </span><a
+                href="https://github.com/narqalreal-2/velo/releases/tag/v0.2.1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="meta-link"
+                data-i18n="heroMetaLink"
+              >v0.2.1 Sürüm Notları</a><span data-i18n="heroMetaPost">) · 0 telemetri</span>
+            </p>
+          </div>
+
+          <!-- Minimal Dark Browser Preview Mockup -->
+          <div class="hero-mockup-wrap" aria-label="Velo Tarayıcı Arayüzü Önizlemesi">
+            <div class="browser-frame">
+              <div class="bf-tabbar">
+                <div class="bf-brand" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="13" height="13" fill="none">
+                    <path
+                      d="M4 5.5L10 15L16 5.5"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="bf-tabs">
+                  <div class="bf-tab active">
+                    <span class="bf-dot accent"></span>
+                    <span data-i18n="mockTabStart">Velo — Başlangıç</span>
+                    <span class="bf-x">×</span>
+                  </div>
+                  <div class="bf-tab">
+                    <span class="bf-dot"></span>
+                    <span>Rust Documentation</span>
+                  </div>
+                  <div class="bf-tab">
+                    <span class="bf-dot"></span>
+                    <span>GitHub · velo-browser</span>
+                  </div>
+                  <span class="bf-plus">+</span>
+                </div>
+                <div class="bf-winbtns" aria-hidden="true">
+                  <span>─</span>
+                  <span>□</span>
+                  <span>✕</span>
+                </div>
+              </div>
+
+              <div class="bf-toolbar">
+                <div class="bf-nav" aria-hidden="true">
+                  <span>←</span>
+                  <span>→</span>
+                  <span>↻</span>
+                </div>
+                <div class="bf-omnibox">
+                  <span class="bf-lock" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none">
+                      <rect x="3.5" y="7" width="9" height="6.2" rx="1.3" stroke="currentColor" stroke-width="1.35" />
+                      <path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.35" />
+                    </svg>
+                  </span>
+                  <span class="bf-bang-tag">!gh</span>
+                  <span class="bf-url">velo-browser / releases</span>
+                  <span class="bf-star" aria-hidden="true">★</span>
+                </div>
+                <div class="bf-shield-pill">
+                  <span class="shield-dot"></span>
+                  <span data-i18n="mockShieldPill">14 engellendi</span>
+                </div>
+              </div>
+
+              <div class="bf-progress"></div>
+
+              <div class="bf-viewport">
+                <div class="bf-start">
+                  <div class="bf-start-logo">
+                    <svg viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
+                      <path
+                        d="M5.5 7.5L14 21.5L22.5 7.5"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <span>Velo</span>
+                  </div>
+                  <div class="bf-start-input">
+                    <span data-i18n="mockStartPrompt">Web'de ara veya !g, !yt, !w, !gh kullan...</span>
+                    <kbd>Ctrl + L</kbd>
+                  </div>
+                  <div class="bf-start-chips">
+                    <span><code>!g</code> Google</span>
+                    <span><code>!yt</code> YouTube</span>
+                    <span><code>!w</code> Wikipedia</span>
+                    <span><code>!gh</code> GitHub</span>
+                    <span><code>!ddg</code> DuckDuckGo</span>
+                  </div>
+                  <div class="bf-start-stats">
+                    <div>
+                      <strong>0 KB</strong>
+                      <span data-i18n="mockStat1">Gönderilen telemetri</span>
+                    </div>
+                    <div>
+                      <strong>&lt; 1 ms</strong>
+                      <span data-i18n="mockStat2">Yerel !bang yanıtı</span>
+                    </div>
+                    <div>
+                      <strong>160+</strong>
+                      <span data-i18n="mockStat3">Yerleşik filtre kuralı</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CORE FEATURES -->
+      <section class="section" id="ozellikler">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker" data-i18n="featuresKicker">Temel Özellikler</span>
+            <h2 class="section-title" data-i18n="featuresTitle">Yalnızca gerekli olan. Geri kalanı yok.</h2>
+            <p class="section-desc" data-i18n="featuresDesc">
+              Gereksiz yapay zeka kenar çubukları, alışveriş bildirimleri veya arka plan
+              servisleri olmadan saf tarama deneyimi.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <!-- Feature 1: Privacy & Control -->
+            <article class="feature-card">
+              <div class="feature-body">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                    <path
+                      d="M10 2.5L4 4.8v4.6c0 3.9 2.6 6.8 6 7.8 3.4-1 6-3.9 6-7.8V4.8L10 2.5z"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3 data-i18n="feat1Title">Gizlilik ve Kontrol</h3>
+                <p data-i18n="feat1Desc">
+                  Reklamlar, takipçi komut dosyaları, çerez bildirimleri ve tarayıcı parmak
+                  izi denemeleri daha sayfa yüklenirken engellenir. Arka planda sıfır
+                  gereksiz ağ isteği yapılır.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="mini-log">
+                  <div class="mini-log-row">
+                    <code>doubleclick.net</code>
+                    <span class="tag-blocked" data-i18n="tagBlocked">204 Engellendi</span>
+                  </div>
+                  <div class="mini-log-row">
+                    <code>google-analytics.com</code>
+                    <span class="tag-blocked" data-i18n="tagBlocked">204 Engellendi</span>
+                  </div>
+                  <div class="mini-log-row">
+                    <code>pixel.facebook.com</code>
+                    <span class="tag-blocked" data-i18n="tagBlocked">204 Engellendi</span>
+                  </div>
+                  <div class="mini-log-row">
+                    <code>clarity.ms</code>
+                    <span class="tag-blocked" data-i18n="tagBlocked">204 Engellendi</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 2: Simple & Customizable (Interactive 4-Layout Switcher) -->
+            <article class="feature-card">
+              <div class="feature-body">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                    <rect x="2.8" y="3.5" width="14.4" height="13" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M2.8 7.5h14.4M8 7.5v9" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
+                </div>
+                <h3 data-i18n="feat2Title">Sade ve Özelleştirilebilir</h3>
+                <p data-i18n="feat2Desc">
+                  Kompakt tasarım, 4 farklı düzen seçeneği ve çerçevesiz (Frameless) odak
+                  modu. Çalışma şeklinize göre arayüzü saniyeler içinde uyarlayın.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="layout-switcher" role="tablist" aria-label="Düzen Seçenekleri">
+                  <button type="button" class="layout-pill active" data-layout="classic" data-i18n="layoutClassic">Klasik</button>
+                  <button type="button" class="layout-pill" data-layout="dynamic" data-i18n="layoutDynamic">Dinamik</button>
+                  <button type="button" class="layout-pill" data-layout="compact" data-i18n="layoutCompact">Kompakt</button>
+                  <button type="button" class="layout-pill" data-layout="vertical" data-i18n="layoutVertical">Dikey</button>
+                </div>
+                <div class="layout-preview" id="layout-preview" data-mode="classic">
+                  <div class="lp-top">
+                    <div class="lp-tabs"><span></span><span></span><span></span></div>
+                    <div class="lp-bar"></div>
+                  </div>
+                  <div class="lp-main">
+                    <div class="lp-side"><span></span><span></span><span></span></div>
+                    <div class="lp-page">
+                      <div class="lp-line w60"></div>
+                      <div class="lp-line w90"></div>
+                      <div class="lp-line w75"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 3: Everything You Need -->
+            <article class="feature-card">
+              <div class="feature-body">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                    <rect x="2.8" y="3.5" width="6.2" height="13" rx="1.6" stroke="currentColor" stroke-width="1.6" />
+                    <rect x="11" y="3.5" width="6.2" height="13" rx="1.6" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                </div>
+                <h3 data-i18n="feat3Title">İhtiyacın Olan Her Şey</h3>
+                <p data-i18n="feat3Desc">
+                  Dikey sekmeler, bölünmüş ekran (split view), sekme grupları ve elinizi
+                  klavyeden kaldırmadan gezinebileceğiniz özelleştirilebilir kısayollar.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="split-demo">
+                  <div class="split-pane">
+                    <span class="split-tag" data-i18n="splitDoc">Belge</span>
+                    <div class="lp-line w75"></div>
+                    <div class="lp-line w90"></div>
+                    <div class="lp-line w60"></div>
+                  </div>
+                  <div class="split-pane">
+                    <span class="split-tag accent" data-i18n="splitPreview">Önizleme</span>
+                    <div class="lp-line w60"></div>
+                    <div class="lp-line w90"></div>
+                    <div class="lp-line w75"></div>
+                  </div>
+                </div>
+                <div class="kbd-row">
+                  <span><kbd>Ctrl</kbd>+<kbd>T</kbd> <span data-i18n="kbdNew">Yeni</span></span>
+                  <span><kbd>Ctrl</kbd>+<kbd>L</kbd> <span data-i18n="kbdAddr">Adres</span></span>
+                  <span><kbd>Ctrl</kbd>+<kbd>W</kbd> <span data-i18n="kbdClose">Kapat</span></span>
+                  <span><kbd>Alt</kbd>+<kbd>←</kbd> <span data-i18n="kbdBack">Geri</span></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 4: Faster Than a Blink -->
+            <article class="feature-card">
+              <div class="feature-body">
+                <div class="feature-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+                    <path
+                      d="M11 2.5L4.5 11h5l-1 6.5L15.5 9h-5l.5-6.5z"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3 data-i18n="feat4Title">Göz Kırpmadan Daha Hızlı</h3>
+                <p data-i18n="feat4Desc">
+                  Rust çekirdeği ve sistemle paylaşımlı WebView2 mimarisi sayesinde çok düşük
+                  RAM tüketimi. Kullanılmayan sekmeler otomatik uyutularak (tab hibernation)
+                  belleği serbest bırakır.
+                </p>
+              </div>
+              <div class="feature-visual">
+                <div class="perf-bars">
+                  <div class="perf-row">
+                    <div class="perf-label">
+                      <strong>Velo</strong>
+                      <span class="perf-val accent" data-i18n="perfVeloVal">~140 MB · Uyuyan sekmeler aktif</span>
+                    </div>
+                    <div class="perf-track">
+                      <div class="perf-fill velo" style="width: 24%"></div>
+                    </div>
+                  </div>
+                  <div class="perf-row">
+                    <div class="perf-label">
+                      <span data-i18n="perfOtherName">Standart Chromium Tarayıcı</span>
+                      <span class="perf-val">~820 MB</span>
+                    </div>
+                    <div class="perf-track">
+                      <div class="perf-fill other" style="width: 88%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. !BANGS SECTION -->
+      <section class="section section-alt" id="bangs">
+        <div class="container">
+          <div class="bangs-layout">
+            <div class="bangs-copy">
+              <span class="section-kicker" data-i18n="bangsKicker">Yerel !Bangs</span>
+              <h2 class="section-title" data-i18n="bangsTitle">
+                Arama motorunu atla. Doğrudan hedefe git.
+              </h2>
+              <p class="section-desc" data-i18n="bangsDesc">
+                Velo'nun yerleşik !bangs motoru tamamen cihazınızda çalışır.
+                Adres çubuğuna kısa bir komut yazdığınızda hiçbir aracı sunucuya uğramadan
+                doğrudan ilgili sitenin arama sonuçlarına ışınlanırsınız.
+              </p>
+
+              <div class="bang-examples" id="bang-examples">
+                <button type="button" class="bang-cmd active" data-cmd-tr="!g tauri v2 performans" data-cmd-en="!g tauri v2 performance" data-cmd="!g tauri v2 performans">
+                  <code>!g</code>
+                  <span data-i18n="bangG">Google'da ara</span>
+                </button>
+                <button type="button" class="bang-cmd" data-cmd-tr="!yt lo-fi kodlama" data-cmd-en="!yt lo-fi coding" data-cmd="!yt lo-fi kodlama">
+                  <code>!yt</code>
+                  <span data-i18n="bangYt">YouTube'da ara</span>
+                </button>
+                <button type="button" class="bang-cmd" data-cmd-tr="!w rust dili" data-cmd-en="!w rust programming" data-cmd="!w rust dili">
+                  <code>!w</code>
+                  <span data-i18n="bangW">Wikipedia'da ara</span>
+                </button>
+                <button type="button" class="bang-cmd" data-cmd-tr="!gh webview2 rust" data-cmd-en="!gh webview2 rust" data-cmd="!gh webview2 rust">
+                  <code>!gh</code>
+                  <span data-i18n="bangGh">GitHub'da ara</span>
+                </button>
+                <button type="button" class="bang-cmd" data-cmd-tr="!wtr gizlilik" data-cmd-en="!wtr privacy" data-cmd="!wtr gizlilik">
+                  <code>!wtr</code>
+                  <span data-i18n="bangWtr">Vikipedi TR</span>
+                </button>
+                <button type="button" class="bang-cmd" data-cmd-tr="!so async await" data-cmd-en="!so async await" data-cmd="!so async await">
+                  <code>!so</code>
+                  <span data-i18n="bangSo">Stack Overflow</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Local !Bang Simulator -->
+            <div class="bang-demo-card">
+              <div class="bang-demo-top">
+                <span class="demo-label" data-i18n="bangDemoLabel">Canlı Önizleme</span>
+                <span class="demo-latency" data-i18n="bangDemoLatency">&lt; 1 ms yerel çözümleme</span>
+              </div>
+
+              <div class="bang-input-box">
+                <span class="bang-badge" id="demo-bang-badge">Google</span>
+                <input
+                  type="text"
+                  id="demo-bang-input"
+                  value="!g tauri v2 performans"
+                  spellcheck="false"
+                  aria-label="!Bangs komutu dene"
+                />
+              </div>
+
+              <div class="bang-arrow" aria-hidden="true">↓</div>
+
+              <div class="bang-output-box">
+                <span class="output-label" data-i18n="bangOutputLabel">Hedef URL</span>
+                <code id="demo-bang-output">https://www.google.com/search?q=tauri%20v2%20performans</code>
+              </div>
+
+              <p class="bang-hint" data-i18n="bangHint">
+                İpucu: Komutu cümlenin başında (!yt müzik) veya sonunda
+                (müzik !yt) kullanabilirsiniz.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TRANSPARENCY & OPEN SOURCE -->
+      <section class="section" id="acik-kaynak">
+        <div class="container">
+          <div class="oss-box">
+            <div class="oss-copy">
+              <span class="section-kicker" data-i18n="ossKicker">Şeffaflık ve Açık Kaynak</span>
+              <h2 class="section-title" data-i18n="ossTitle">
+                Güven sözle değil, okunabilir kodla kurulur.
+              </h2>
+              <p class="section-desc" data-i18n="ossDesc">
+                Velo'nun tüm Rust çekirdeği, WebView2 filtreleme mantığı ve arayüz kodları
+                tamamen açıktır. Gizli telemetri modülü, kapalı bileşen veya bulut bağımlılığı
+                yoktur; istediğiniz zaman inceleyebilir, derleyebilir ve geliştirebilirsiniz.
+              </p>
+              <div class="oss-actions">
+                <a
+                  href="https://github.com/narqalreal-2/velo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M10 1.8a8.2 8.2 0 0 0-2.59 15.98c.41.08.56-.18.56-.4v-1.4c-2.28.5-2.76-1.1-2.76-1.1-.37-.95-.91-1.2-.91-1.2-.75-.51.06-.5.06-.5.83.06 1.26.85 1.26.85.74 1.26 1.93.9 2.4.69.07-.53.29-.9.52-1.1-1.82-.21-3.73-.91-3.73-4.05 0-.9.32-1.63.84-2.2-.08-.21-.36-1.04.08-2.17 0 0 .69-.22 2.25.84a7.8 7.8 0 0 1 4.1 0c1.56-1.06 2.25-.84 2.25-.84.44 1.13.16 1.96.08 2.17.52.57.84 1.3.84 2.2 0 3.15-1.92 3.84-3.74 4.04.3.26.56.76.56 1.54v2.28c0 .22.15.48.57.4A8.2 8.2 0 0 0 10 1.8z"
+                    />
+                  </svg>
+                  <span data-i18n="ossBtnCode">Kaynak Kodu İncele</span>
+                </a>
+                <a
+                  href="https://github.com/narqalreal-2/velo/releases/tag/v0.2.1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                  data-i18n="ossBtnNotes"
+                >
+                  Sürüm Notları (v0.2.1)
+                </a>
+                <a
+                  href="https://discord.gg/M9JgntZwrP"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"
+                    />
+                  </svg>
+                  <span data-i18n="discordCommunity">Discord Topluluğu</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="oss-facts">
+              <div class="fact-item">
+                <strong data-i18n="fact1Title">%100 Yerel</strong>
+                <span data-i18n="fact1Desc">Yer imleri ve geçmiş yalnızca bilgisayarınızda küçük JSON dosyalarında saklanır.</span>
+              </div>
+              <div class="fact-item">
+                <strong data-i18n="fact2Title">Sıfır IPC Sızıntısı</strong>
+                <span data-i18n="fact2Desc">Web sayfaları Tauri komutlarına erişemez; izinler yalnızca tarayıcı arayüzüne özeldir.</span>
+              </div>
+              <div class="fact-item">
+                <strong data-i18n="fact3Title">Minimal Boyut</strong>
+                <span data-i18n="fact3Desc">Rust + WebView2 ile kurulum dosyası yalnızca 1.16 MB boyutundadır.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. INTERACTIVE BEFORE / AFTER COMPARISON SLIDER -->
+      <section class="section section-alt" id="karsilastirma">
+        <div class="container">
+          <div class="section-head center">
+            <span class="section-kicker" data-i18n="compareKicker">Canlı Karşılaştırma</span>
+            <h2 class="section-title" data-i18n="compareTitle">Gürültüyü kenara kaydırın.</h2>
+            <p class="section-desc" data-i18n="compareDesc">
+              Aşağıdaki tutamacı sola veya sağa kaydırarak standart bir sayfa ile Velo'nun
+              tertemiz görünümü arasındaki farkı görün.
+            </p>
+          </div>
+
+          <div
+            class="compare-stage"
+            id="compare-stage"
+            role="slider"
+            tabindex="0"
+            aria-label="Önce ve sonra tarayıcı görünümü karşılaştırması"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="50"
+          >
+            <!-- RIGHT LAYER (UNDERNEATH): CLEAN VELO VIEW -->
+            <div class="compare-layer compare-clean">
+              <div class="mock-chrome clean">
+                <span class="mock-badge good" data-i18n="cmpCleanBadge">Velo · 47 reklam &amp; izleyici engellendi</span>
+                <span class="mock-domain">haber.ornek.com/teknoloji/modern-web</span>
+              </div>
+              <div class="mock-article clean-article">
+                <span class="art-kicker" data-i18n="cmpKicker">TEKNOLOJİ · 4 DK OKUMA</span>
+                <h3 data-i18n="cmpArtTitle">Modern Web Neden Tekrar Hafiflemeye İhtiyaç Duyuyor?</h3>
+                <p data-i18n="cmpArtP1">
+                  Ortalama bir web sayfası bugün megabaytlarca reklam betiği, izleme pikseli
+                  ve açılır çerez penceresi yüklüyor. Oysa kullanıcının görmek istediği tek şey
+                  temiz, hızlı ve okunabilir içerik.
+                </p>
+                <p data-i18n="cmpArtP2">
+                  Velo, sayfa isteği daha oluşturulurken bilinen reklam ve takipçi alan adlarını
+                  yerel olarak keser. Sonuç: daha hızlı açılan sayfalar, daha uzun pil ömrü ve
+                  sıfır görsel gürültü.
+                </p>
+                <div class="clean-callout" data-i18n="cmpCleanCallout">
+                  Okuma Odaklı Deneyim: Açılır pencere yok, otomatik oynayan
+                  reklam videosu yok, arka plan takipçisi yok.
+                </div>
+              </div>
+            </div>
+
+            <!-- LEFT LAYER (CLIPPED OVERLAY): CLUTTERED AD-FILLED VIEW -->
+            <div class="compare-layer compare-cluttered" id="compare-overlay">
+              <div class="mock-chrome cluttered">
+                <span class="mock-badge bad" data-i18n="cmpClutterBadge">Diğer Tarayıcı · 47 izleyici aktif</span>
+                <span class="mock-domain">haber.ornek.com/teknoloji/modern-web?utm_track=991</span>
+              </div>
+
+              <div class="clutter-top-ad">
+                <span data-i18n="cmpTopAd">REKLAM · FIRSATI KAÇIRMA! %80 İNDİRİM BUGÜN BİTİYOR</span>
+                <span class="ad-close">×</span>
+              </div>
+
+              <div class="clutter-grid">
+                <div class="mock-article">
+                  <span class="art-kicker" data-i18n="cmpKicker">TEKNOLOJİ · 4 DK OKUMA</span>
+                  <h3 data-i18n="cmpArtTitle">Modern Web Neden Tekrar Hafiflemeye İhtiyaç Duyuyor?</h3>
+                  <p data-i18n="cmpArtShort">
+                    Ortalama bir web sayfası bugün megabaytlarca reklam betiği, izleme pikseli
+                    ve açılır çerez penceresi yüklüyor...
+                  </p>
+                  <div class="clutter-inline-ad">
+                    <strong data-i18n="cmpInlineTitle">Sponsorlu İçerik</strong>
+                    <span data-i18n="cmpInlineText">Tek tıkla zengin olmanın 7 sırrı — Hemen Tıkla!</span>
+                  </div>
+                </div>
+
+                <aside class="clutter-sidebar-ad">
+                  <span class="ad-tag" data-i18n="cmpSideTag">REKLAM</span>
+                  <strong data-i18n="cmpSideTitle">Büyük Kampanya!</strong>
+                  <p data-i18n="cmpSideText">Kişiselleştirilmiş takip reklamı</p>
+                  <span class="ad-cta" data-i18n="cmpSideCta">Şimdi İncele</span>
+                </aside>
+              </div>
+
+              <!-- Annoying Cookie & Push Notification Banner -->
+              <div class="clutter-cookie-modal">
+                <div class="cookie-title" data-i18n="cmpCookieTitle">Çerez Tercihleriniz (412 İş Ortağı)</div>
+                <p data-i18n="cmpCookieText">
+                  Size hedefli reklamlar sunabilmek için konum, cihaz parmak izi ve gezinme
+                  geçmişinizi 412 reklam ortağımızla paylaşıyoruz.
+                </p>
+                <div class="cookie-btns">
+                  <span class="cookie-accept" data-i18n="cmpCookieAccept">Tümünü Kabul Et</span>
+                  <span class="cookie-manage" data-i18n="cmpCookieManage">Ayarları Yönet (14 adım)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- DRAGGABLE HANDLE -->
+            <div class="compare-divider" id="compare-divider" aria-hidden="true">
+              <div class="compare-handle">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none">
+                  <path
+                    d="M7.5 5.5L3 10l4.5 4.5M12.5 5.5L17 10l-4.5 4.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <span class="stage-corner left" data-i18n="cmpCornerLeft">Önce · Reklamlı</span>
+            <span class="stage-corner right" data-i18n="cmpCornerRight">Sonra · Velo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FAQ ACCORDION -->
+      <section class="section" id="sss">
+        <div class="container container-narrow">
+          <div class="section-head center">
+            <span class="section-kicker" data-i18n="faqKicker">Sıkça Sorulan Sorular</span>
+            <h2 class="section-title" data-i18n="faqTitle">Merak edilenler</h2>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span data-i18n="faq1Q">Velo veri topluyor mu?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p data-i18n="faq1A">
+                  Hayır. Velo hiçbir kullanım istatistiği, çökme raporu, arama geçmişi veya
+                  cihaz kimliği toplamaz. Yer imleri, geçmiş ve özel engelleme listesi
+                  yalnızca bilgisayarınızda yerel olarak saklanır.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq2Q">Eklentileri destekliyor mu?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p data-i18n="faq2A">
+                  Velo, en çok ihtiyaç duyulan özellikleri (reklam/takipçi engelleme, yerel
+                  !bangs, sekme yönetimi) eklenti yüküne gerek kalmadan yerleşik olarak sunar.
+                  Gelişmiş kullanıcı betikleri ve hafif eklenti desteği yol haritasındadır.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq3Q">DRM (Netflix, Spotify) çalışıyor mu?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p data-i18n="faq3A">
+                  Evet. Velo, Windows'un güncel Microsoft Edge WebView2 çalışma zamanını
+                  kullandığı için Widevine / PlayReady DRM desteği sistem düzeyinde mevcuttur;
+                  Netflix, Spotify ve benzeri akış servisleri sorunsuz çalışır.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq4Q">Ücretsiz mi?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p data-i18n="faq4A">
+                  Tamamen ücretsiz ve açık kaynaklıdır. Abonelik, ücretli duvar, reklam
+                  ortaklığı veya gizli sponsorlu kısayollar içermez.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq5Q">Hangi motoru kullanıyor?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <p data-i18n="faq5A">
+                  Masaüstü kabuğu ve ağ filtreleme katmanı Rust + Tauri v2 ile
+                  yazılmıştır. Sayfa işleme motoru olarak Windows'ta yerleşik gelen modern
+                  Chromium tabanlı WebView2 kullanılır; bu sayede hem tam web
+                  uyumluluğu hem de çok düşük disk/RAM kullanımı elde edilir.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FINAL CTA -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-card">
+            <h2 data-i18n="ctaTitle">Hazır olduğunda başla</h2>
+            <p data-i18n="ctaDesc">
+              Daha sade, daha hızlı ve yalnızca size ait bir web deneyimi için Velo'yu
+              dakikalar içinde kurun.
+            </p>
+            <div class="hero-actions">
+              <a
+                href="https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Setup-Windows-x64.exe"
+                class="btn btn-primary btn-lg"
+                download
+                data-i18n="heroDownloadSetup"
+              >
+                İndir (Setup)
+              </a>
+              <a
+                href="https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Portable-Windows-x64.zip"
+                class="btn btn-ghost btn-lg"
+                download
+                data-i18n="heroDownloadPortable"
+              >
+                Portable (.zip)
+              </a>
+            </div>
+            <span class="cta-note" data-i18n="ctaNote">v0.2.1 · Windows 10 / 11 (64-bit) · Setup (15.99 MB) &amp; Portable ZIP (21.42 MB) · Rust &amp; Ultralight</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+                <path
+                  d="M4.5 6.5L12 18.5L19.5 6.5"
+                  stroke="currentColor"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="brand-name">Velo</span>
+          </a>
+          <p data-i18n="footerBrandDesc">
+            Hafif, gizlilik ve performans odaklı modern masaüstü web tarayıcısı.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerResTitle">Kaynaklar</h4>
+          <a href="#ozellikler" data-i18n="navFeatures">Özellikler</a>
+          <a href="#bangs" data-i18n="footerResBangs">!Bangs Rehberi</a>
+          <a href="#karsilastirma" data-i18n="footerResCompare">Karşılaştırma</a>
+          <a href="#sss" data-i18n="footerResFaq">Sıkça Sorulan Sorular</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerComTitle">Topluluk</h4>
+          <a href="https://discord.gg/M9JgntZwrP" target="_blank" rel="noopener noreferrer" data-i18n="discordCommunity">Discord Topluluğu</a>
+          <a href="https://github.com/narqalreal-2/velo" target="_blank" rel="noopener noreferrer" data-i18n="navGithub">GitHub</a>
+          <a href="https://github.com/narqalreal-2/velo/releases/tag/v0.2.1" target="_blank" rel="noopener noreferrer" data-i18n="footerComReleases">Sürümler (Releases)</a>
+          <a href="https://github.com/narqalreal-2/velo/issues" target="_blank" rel="noopener noreferrer" data-i18n="footerComIssues">Hata Bildir</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerLegTitle">Yasal</h4>
+          <a href="#sss" data-i18n="footerLegPrivacy">Gizlilik Politikası</a>
+          <a href="https://github.com/narqalreal-2/velo" target="_blank" rel="noopener noreferrer" data-i18n="footerLegLicense">MIT Lisansı</a>
+          <a href="#acik-kaynak" data-i18n="footerLegSecurity">Güvenlik</a>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span data-i18n="footerCopy">© 2026 Velo Browser. Açık kaynak ve gizlilik odaklı.</span>
+        <span data-i18n="footerMeta">0 takipçi · 0 çerez · Saf HTML/CSS/JS</span>
+      </div>
+    </footer>
+
+    <!-- DOWNLOAD MODAL -->
+    <div class="modal-backdrop hidden" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="modal-title" data-i18n="modalTitle">Velo v0.2.1 İndirme Seçenekleri</h3>
+          <button type="button" class="modal-close" id="modal-close" aria-label="Kapat">✕</button>
+        </div>
+        <p class="modal-desc" data-i18n="modalDesc">
+          Windows 10 ve Windows 11 (64-bit) için kurulum sihirbazını (Setup) veya kurulumsuz
+          Portable (.zip) paketini doğrudan GitHub Releases üzerinden indirin:
+        </p>
+
+        <div class="modal-meta-grid">
+          <a
+            id="dl-installer-link"
+            href="https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Setup-Windows-x64.exe"
+            class="modal-dl-card"
+            download
+          >
+            <strong data-i18n="modalInstallerTitle">İndir (Setup — Önerilen)</strong>
+            <span>Velo-Setup-Windows-x64.exe · 15.99 MB</span>
+          </a>
+          <a
+            id="dl-portable-link"
+            href="https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Portable-Windows-x64.zip"
+            class="modal-dl-card"
+            download
+          >
+            <strong data-i18n="modalPortableTitle">Portable (.zip — Kurulumsuz)</strong>
+            <span>Velo-Portable-Windows-x64.zip · 21.42 MB</span>
+          </a>
+        </div>
+
+        <div class="modal-cmd-box">
+          <code id="build-cmd">cargo build --release</code>
+          <button type="button" class="btn btn-sm btn-ghost" id="copy-cmd" data-i18n="copyBtn">Kopyala</button>
+        </div>
+
+        <div class="modal-foot">
+          <a
+            id="dl-release-link"
+            href="https://github.com/narqalreal-2/velo/releases/tag/v0.2.1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="modal-note meta-link"
+            data-i18n="modalReleaseLink"
+          >
+            GitHub v0.2.1 Release Sayfası →
+          </a>
+          <button type="button" class="btn btn-primary btn-sm" id="modal-ok" data-i18n="modalCloseBtn">Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
