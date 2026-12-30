@@ -15,14 +15,14 @@ window.VeloWebI18n = (() => {
       navDiscord: "Discord",
       navDownload: "İndir (Setup)",
 
-      heroEyebrow: "Windows 10 / 11 · Rust & Ultralight (WebKit) · v0.2.1",
+      heroEyebrow: "Windows 10 / 11 · Rust & Ultralight (WebKit) · v0.2.2",
       heroTitle: "Dikkat dağıtmayan, hız ve gizlilik odaklı tarayıcı",
       heroSubtitle:
         "Velo, reklamları ve takipçileri varsayılan olarak engeller; hafif Rust + Ultralight motoru ve sade arayüzüyle sadece içeriğe odaklanmanızı sağlar.",
       heroDownloadSetup: "İndir (Setup)",
       heroDownloadPortable: "Portable (.zip)",
-      heroMetaPre: "Ücretsiz ve açık kaynak · Windows 64-bit (15.99 MB Setup · 21.42 MB Portable · ",
-      heroMetaLink: "v0.2.1 Sürüm Notları",
+      heroMetaPre: "Ücretsiz ve açık kaynak · Windows 64-bit (16.00 MB Setup · 21.43 MB Portable · ",
+      heroMetaLink: "v0.2.2 Sürüm Notları",
       heroMetaPost: ") · 0 telemetri",
 
       mockTabStart: "Velo — Başlangıç",
@@ -87,14 +87,14 @@ window.VeloWebI18n = (() => {
       ossDesc:
         "Velo'nun tüm Rust çekirdeği, WebView2 filtreleme mantığı ve arayüz kodları tamamen açıktır. Gizli telemetri modülü, kapalı bileşen veya bulut bağımlılığı yoktur; istediğiniz zaman inceleyebilir, derleyebilir ve geliştirebilirsiniz.",
       ossBtnCode: "Kaynak Kodu İncele",
-      ossBtnNotes: "Sürüm Notları (v0.2.1)",
+      ossBtnNotes: "Sürüm Notları (v0.2.2)",
       discordCommunity: "Discord Topluluğu",
       fact1Title: "%100 Yerel",
       fact1Desc: "Ayarlar ve indirme geçmişi yalnızca bilgisayarınızda küçük JSON dosyalarında saklanır.",
       fact2Title: "Bağımsız Ultralight Motoru",
       fact2Desc: "Chromium veya WebView2 bağımlılığı olmadan saf Rust + Ultralight (WebKit) ile çalışır.",
       fact3Title: "Setup & Portable Seçeneği",
-      fact3Desc: "15.99 MB Setup sihirbazı ile kurun veya 21.42 MB Portable (.zip) paketini çıkarıp anında çalıştırın.",
+      fact3Desc: "16.00 MB Setup sihirbazı ile kurun veya 21.43 MB Portable (.zip) paketini çıkarıp anında çalıştırın.",
 
       compareKicker: "Canlı Karşılaştırma",
       compareTitle: "Gürültüyü kenara kaydırın.",
@@ -148,7 +148,7 @@ window.VeloWebI18n = (() => {
       ctaTitle: "Hazır olduğunda başla",
       ctaDesc:
         "Daha sade, daha hızlı ve yalnızca size ait bir web deneyimi için Velo'yu dakikalar içinde kurun.",
-      ctaNote: "v0.2.1 · Windows 10 / 11 (64-bit) · Setup (15.99 MB) & Portable ZIP (21.42 MB) · Rust & Ultralight",
+      ctaNote: "v0.2.2 · Windows 10 / 11 (64-bit) · Setup (16.00 MB) & Portable ZIP (21.43 MB) · Rust & Ultralight",
 
       footerBrandDesc: "Hafif, gizlilik ve performans odaklı modern masaüstü web tarayıcısı.",
       footerResTitle: "Kaynaklar",
@@ -165,12 +165,12 @@ window.VeloWebI18n = (() => {
       footerCopy: "© 2026 Velo Browser. Açık kaynak ve gizlilik odaklı.",
       footerMeta: "0 takipçi · 0 çerez · Saf HTML/CSS/JS",
 
-      modalTitle: "Velo v0.2.1 İndirme Seçenekleri",
+      modalTitle: "Velo v0.2.2 İndirme Seçenekleri",
       modalDesc:
         "Windows 10 ve Windows 11 (64-bit) için kurulum sihirbazını (Setup) veya kurulumsuz Portable (.zip) paketini doğrudan GitHub Releases üzerinden indirin:",
       modalInstallerTitle: "İndir (Setup — Önerilen)",
       modalPortableTitle: "Portable (.zip — Kurulumsuz)",
-      modalReleaseLink: "GitHub v0.2.1 Release Sayfası →",
+      modalReleaseLink: "GitHub v0.2.2 Release Sayfası →",
       modalCloseBtn: "Kapat",
       copyBtn: "Kopyala",
       copiedBtn: "Kopyalandı",
@@ -188,14 +188,14 @@ window.VeloWebI18n = (() => {
       navDiscord: "Discord",
       navDownload: "Download (Setup)",
 
-      heroEyebrow: "Windows 10 / 11 · Rust & Ultralight (WebKit) · v0.2.1",
+      heroEyebrow: "Windows 10 / 11 · Rust & Ultralight (WebKit) · v0.2.2",
       heroTitle: "Distraction-free browser built for speed and privacy",
       heroSubtitle:
         "Velo runs on a lightweight Rust + Ultralight engine with a clean, minimal interface and built-in Downloads Manager so your focus stays strictly on the web.",
       heroDownloadSetup: "Download (Setup)",
       heroDownloadPortable: "Portable (.zip)",
-      heroMetaPre: "Free & open source · Windows 64-bit (15.99 MB Setup · 21.42 MB Portable · ",
-      heroMetaLink: "v0.2.1 Release Notes",
+      heroMetaPre: "Free & open source · Windows 64-bit (16.00 MB Setup · 21.43 MB Portable · ",
+      heroMetaLink: "v0.2.2 Release Notes",
       heroMetaPost: ") · 0 telemetry",
 
       mockTabStart: "Velo — Start",
@@ -260,14 +260,14 @@ window.VeloWebI18n = (() => {
       ossDesc:
         "Velo's entire Rust core, WebView2 filtering layer, and UI code are completely open. No hidden telemetry, closed blobs, or cloud lock-in—inspect, build, and extend it anytime.",
       ossBtnCode: "Inspect Source Code",
-      ossBtnNotes: "Release Notes (v0.2.1)",
+      ossBtnNotes: "Release Notes (v0.2.2)",
       discordCommunity: "Discord Community",
       fact1Title: "100% Local",
       fact1Desc: "Settings and download history stay exclusively in small JSON files on your machine.",
       fact2Title: "Standalone Ultralight Engine",
       fact2Desc: "Runs natively on Rust + Ultralight (WebKit) with zero WebView2 or Chromium overhead.",
       fact3Title: "Setup & Portable Builds",
-      fact3Desc: "Install via the 15.99 MB Setup wizard or extract the 21.42 MB Portable (.zip) archive and run immediately.",
+      fact3Desc: "Install via the 16.00 MB Setup wizard or extract the 21.43 MB Portable (.zip) archive and run immediately.",
 
       compareKicker: "Live Comparison",
       compareTitle: "Slide the noise away.",
@@ -321,7 +321,7 @@ window.VeloWebI18n = (() => {
       ctaTitle: "Start whenever you're ready",
       ctaDesc:
         "Download Velo in seconds for a cleaner, faster web experience that belongs strictly to you.",
-      ctaNote: "v0.2.1 · Windows 10 / 11 (64-bit) · Setup (15.99 MB) & Portable ZIP (21.42 MB) · Rust & Ultralight",
+      ctaNote: "v0.2.2 · Windows 10 / 11 (64-bit) · Setup (16.00 MB) & Portable ZIP (21.43 MB) · Rust & Ultralight",
 
       footerBrandDesc: "Lightweight, privacy- and performance-focused desktop web browser.",
       footerResTitle: "Resources",
@@ -338,12 +338,12 @@ window.VeloWebI18n = (() => {
       footerCopy: "© 2026 Velo Browser. Open source & privacy first.",
       footerMeta: "0 trackers · 0 cookies · Vanilla HTML/CSS/JS",
 
-      modalTitle: "Velo v0.2.1 Download Options",
+      modalTitle: "Velo v0.2.2 Download Options",
       modalDesc:
         "Download the Windows 10 & 11 (64-bit) Setup wizard or Portable (.zip) archive directly from GitHub Releases:",
       modalInstallerTitle: "Download (Setup — Recommended)",
       modalPortableTitle: "Portable (.zip — No Install)",
-      modalReleaseLink: "GitHub v0.2.1 Release Page →",
+      modalReleaseLink: "GitHub v0.2.2 Release Page →",
       modalCloseBtn: "Close",
       copyBtn: "Copy",
       copiedBtn: "Copied",

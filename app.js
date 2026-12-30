@@ -214,13 +214,13 @@
 
   // ==================== 6. DOWNLOAD MODAL & RELEASE LINKS ====================
   const VELO_RELEASE = {
-    version: "v0.2.1",
+    version: "v0.2.2",
     repoUrl: "https://github.com/narqalreal-2/velo",
-    releaseUrl: "https://github.com/narqalreal-2/velo/releases/tag/v0.2.1",
+    releaseUrl: "https://github.com/narqalreal-2/velo/releases/tag/v0.2.2",
     installerUrl:
-      "https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Setup-Windows-x64.exe",
+      "https://github.com/narqalreal-2/velo/releases/download/v0.2.2/Velo-Setup-Windows-x64.exe",
     portableUrl:
-      "https://github.com/narqalreal-2/velo/releases/download/v0.2.1/Velo-Portable-Windows-x64.zip",
+      "https://github.com/narqalreal-2/velo/releases/download/v0.2.2/Velo-Portable-Windows-x64.zip",
   };
 
   const dlInstallerLink = document.getElementById("dl-installer-link");
