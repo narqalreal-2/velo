@@ -1,12 +1,12 @@
 [package]
 name = "velo"
-version = "0.2.1"
+version = "0.2.2"
 description = "Velo - Lightweight, privacy-focused desktop web browser powered by Ultralight (WebKit)"
 authors = ["Velo"]
 edition = "2021"
 
 [dependencies]
-ul-next = { version = "0.5.4", features = ["appcore_linked"] }
+ul-next = { path = "vendor/ul-next", features = ["appcore_linked"] }
 ureq = { version = "2", default-features = false, features = ["tls", "gzip"] }
 dirs = "6"
 serde = { version = "1", features = ["derive"] }

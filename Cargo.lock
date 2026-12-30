@@ -892,8 +892,6 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 [[package]]
 name = "ul-next"
 version = "0.5.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4451ce0a7dac19b2baa41865fec4dfa513cabbb113f4a6bf40250b32ffb06011"
 dependencies = [
  "lazy_static",
  "scopeguard",
@@ -968,7 +966,7 @@ checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
 
 [[package]]
 name = "velo"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "dirs",
  "serde",

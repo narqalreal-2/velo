@@ -1,8 +1,8 @@
 ; Velo Browser — Inno Setup 6 Installer Script (Windows x64)
 #define MyAppName "Velo"
-#define MyAppVersion "0.2.1"
+#define MyAppVersion "0.2.2"
 #define MyAppPublisher "Velo"
-#define MyAppURL "https://velo-browser.netlify.app"
+#define MyAppURL "https://narqalreal-2.github.io/velo/"
 #define MyAppExeName "velo.exe"
 
 [Setup]
